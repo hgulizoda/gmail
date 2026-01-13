@@ -1,24 +1,30 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { Drawer } from "expo-router/drawer";
+import { StatusBar } from "react-native";
+import GmailDrawer from "./components/GmailDrawer";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <>
+      <StatusBar barStyle="dark-content" />
+
+      <Drawer
+        screenOptions={{
+          headerStyle: {
+            height: 80,
+          },
+          drawerStyle: {
+            backgroundColor: "#1f2430",
+            width: 300,
+          },
+        }}
+        drawerContent={(props) => <GmailDrawer />}
+      >
+        <Drawer.Screen name="(tabs)" options={{ title: "Gmail" }} />
+        <Drawer.Screen
+          name="index"
+          options={{ drawerItemStyle: { display: "none" } }}
+        />
+      </Drawer>
+    </>
   );
 }
